@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>HTML + CSS Mini Designs</title>
+<style>
+body { font-family: Arial; margin:20px; }
+.section { border:1px solid #ccc; padding:10px; margin-bottom:20px; }
+
+/* Blog Layout */
+.blog { display:flex; }
+.sidebar { width:30%; background:#f4f4f4; padding:10px; }
+.content { width:70%; padding:10px; }
+
+/* Portfolio */
+.portfolio div { margin:5px 0; }
+
+/* Gallery */
+.gallery img { width:100px; margin:5px; }
+</style>
+</head>
+<body>
+
+<!-- 19. Resume -->
+<div class="section">
+<h2>Resume</h2>
+<p><b>Objective:</b> To grow professionally.</p>
+<p><b>Education:</b> B.Tech IT</p>
+<p><b>Skills:</b> HTML, CSS, JS</p>
+<p><b>Projects:</b> Web App</p>
+<p><b>Contact:</b> email@example.com</p>
+</div>
+
+<!-- 20. Registration Form -->
+<div class="section">
+<h2>Student Registration</h2>
+<form>
+Name: <input type="text"><br><br>
+Email: <input type="email"><br><br>
+Gender: 
+<input type="radio" name="g">Male
+<input type="radio" name="g">Female<br><br>
+Course: <select><option>IT</option></select><br><br>
+Address:<br><textarea></textarea><br><br>
+<button>Submit</button>
+</form>
+</div>
+
+<!-- 21. Timetable -->
+<div class="section">
+<h2>Timetable</h2>
+<table border="1">
+<tr><th>Day</th><th>9-11</th><th>11-1</th></tr>
+<tr><td>Mon</td><td colspan="2">Lab</td></tr>
+<tr><td>Tue</td><td>Math</td><td>OS</td></tr>
+</table>
+</div>
+
+<!-- 22. Blog Layout -->
+<div class="section">
+<h2>Blog Layout</h2>
+<div class="blog">
+<div class="sidebar">Sidebar</div>
+<div class="content">Main Content</div>
+</div>
+</div>
+
+<!-- 23. Portfolio -->
+<div class="section portfolio">
+<h2>Portfolio</h2>
+<div><b>About:</b> Student</div>
+<div><b>Skills:</b> HTML, CSS</div>
+<div><b>Projects:</b> Website</div>
+<div><b>Contact:</b> Email</div>
+</div>
+
+<!-- 24. Image Gallery Filter -->
+<div class="section">
+<h2>Gallery</h2>
+<select onchange="filter(this.value)">
+<option value="all">All</option>
+<option value="nature">Nature</option>
+<option value="tech">Tech</option>
+</select>
+<div id="gallery" class="gallery"></div>
+</div>
+
+<script>
+let images = [
+  {src:"https://via.placeholder.com/100", cat:"nature"},
+  {src:"https://via.placeholder.com/100", cat:"tech"}
+];
+
+function filter(cat){
+  gallery.innerHTML="";
+  images.filter(i => cat=="all" || i.cat==cat)
+  .forEach(i => {
+    let img=document.createElement("img");
+    img.src=i.src;
+    gallery.appendChild(img);
+  });
+}
+filter("all");
+</script>
+
+</body>
+</html>

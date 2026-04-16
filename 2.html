@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JS Mini Apps</title>
+<style>
+body { font-family: Arial; margin:20px; }
+.card { border:1px solid #ccc; padding:10px; margin:10px 0; }
+</style>
+</head>
+<body>
+
+<!-- 11. Shopping Cart -->
+<h3>Shopping Cart</h3>
+<div id="cart"></div>
+<p>Total: ₹<span id="total">0</span></p>
+
+<!-- 12. Calculator -->
+<h3>Calculator</h3>
+<input id="a"> <input id="b">
+<button onclick="calc('+')">+</button>
+<button onclick="calc('-')">-</button>
+<button onclick="calc('*')">*</button>
+<button onclick="calc('/')">/</button>
+<p id="result"></p>
+
+<!-- 13. To-Do -->
+<h3>To-Do</h3>
+<input id="task"><button onclick="addTask()">Add</button>
+<ul id="tasks"></ul>
+
+<!-- 14. String Ops -->
+<h3>String Operations</h3>
+<input id="str">
+<button onclick="processStr()">Process</button>
+<p id="out"></p>
+
+<!-- 15. Stopwatch -->
+<h3>Stopwatch</h3>
+<p id="time">0</p>
+<button onclick="start()">Start</button>
+<button onclick="stop()">Stop</button>
+<button onclick="reset()">Reset</button>
+
+<!-- 16. Quiz -->
+<h3>Quiz</h3>
+<p>2 + 2 = ?</p>
+<input type="radio" name="q" value="3">3
+<input type="radio" name="q" value="4">4
+<br><button onclick="submitQuiz()">Submit</button>
+<p id="score"></p>
+
+<!-- 17. Filter -->
+<h3>Product Filter</h3>
+<select onchange="filter(this.value)">
+<option value="all">All</option>
+<option value="tech">Tech</option>
+<option value="food">Food</option>
+</select>
+<div id="items"></div>
+
+<!-- 18. Notes -->
+<h3>Notes</h3>
+<input id="note"><button onclick="addNote()">Add</button>
+<ul id="notes"></ul>
+
+<script>
+// 11. Cart
+let products=[{name:"Item1",price:100,qty:1},{name:"Item2",price:200,qty:1}];
+function renderCart(){
+  let total=0, html="";
+  products.forEach((p,i)=>{
+    total+=p.price*p.qty;
+    html+=`${p.name} 
+    <button onclick="change(${i},-1)">-</button>
+    ${p.qty}
+    <button onclick="change(${i},1)">+</button><br>`;
+  });
+  document.getElementById("cart").innerHTML=html;
+  document.getElementById("total").innerText=total;
+}
+function change(i,v){ products[i].qty=Math.max(1,products[i].qty+v); renderCart(); }
+renderCart();
+
+// 12. Calculator
+function calc(op){
+  let a=+a.value, b=+b.value;
+  let res = op=='+'?a+b:op=='-'?a-b:op=='*'?a*b:a/b;
+  result.innerText=res;
+}
+
+// 13. ToDo
+function addTask(){
+  let li=document.createElement("li");
+  li.innerHTML=task.value+" <button onclick='this.parentNode.remove()'>X</button>";
+  tasks.appendChild(li);
+  task.value="";
+}
+
+// 14. String Ops
+function processStr(){
+  let s=str.value;
+  out.innerText = 
+    "Reverse: "+s.split('').reverse().join('')+
+    " | Upper: "+s.toUpperCase()+
+    " | Lower: "+s.toLowerCase()+
+    " | Length: "+s.length;
+}
+
+// 15. Stopwatch
+let t=0, timer;
+function start(){ timer=setInterval(()=>time.innerText=++t,1000); }
+function stop(){ clearInterval(timer); }
+function reset(){ t=0; time.innerText=0; }
+
+// 16. Quiz
+function submitQuiz(){
+  let ans=document.querySelector("input[name=q]:checked");
+  score.innerText = (ans && ans.value=="4") ? "Score: 1" : "Score: 0";
+}
+
+// 17. Filter
+let data=[{name:"Laptop",cat:"tech"},{name:"Pizza",cat:"food"}];
+function filter(cat){
+  items.innerHTML="";
+  data.filter(d=>cat=="all"||d.cat==cat)
+  .forEach(d=>items.innerHTML+=d.name+"<br>");
+}
+filter("all");
+
+// 18. Notes (localStorage)
+function loadNotes(){
+  notes.innerHTML="";
+  let arr=JSON.parse(localStorage.getItem("notes")||"[]");
+  arr.forEach((n,i)=>{
+    notes.innerHTML+=`${n} <button onclick="del(${i})">X</button><br>`;
+  });
+}
+function addNote(){
+  let arr=JSON.parse(localStorage.getItem("notes")||"[]");
+  arr.push(note.value);
+  localStorage.setItem("notes",JSON.stringify(arr));
+  note.value=""; loadNotes();
+}
+function del(i){
+  let arr=JSON.parse(localStorage.getItem("notes"));
+  arr.splice(i,1);
+  localStorage.setItem("notes",JSON.stringify(arr));
+  loadNotes();
+}
+loadNotes();
+</script>
+
+</body>
+</html>

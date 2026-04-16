@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>UI + DOM Demo</title>
+<style>
+body { font-family: Arial; margin:20px; }
+.dark { background:#222; color:#fff; }
+.card, .product, .profile { border:1px solid #ccc; padding:10px; margin:10px 0; }
+.skill-bar { background:#ddd; height:10px; }
+.skill-fill { background:green; height:10px; }
+.gallery img { width:100px; margin:5px; transition:0.3s; }
+.gallery img:hover { transform:scale(1.2); }
+.nav { background:#333; color:#fff; padding:10px; }
+.dropdown { display:none; }
+.nav:hover .dropdown { display:block; }
+</style>
+</head>
+
+<body>
+
+<h2>1. Digital Glossary</h2>
+<input id="search" placeholder="Search tag">
+<table border="1">
+<tr><th>Tag</th><th>Description</th></tr>
+<tr><td>&lt;b&gt;</td><td>Bold</td></tr>
+<tr><td>&lt;i&gt;</td><td>Italic</td></tr>
+</table>
+
+<h2>2. Skill Bar</h2>
+<div class="card">
+  HTML
+  <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+</div>
+
+<h2>3. Pricing Toggle</h2>
+<button onclick="togglePrice()">Toggle Plan</button>
+<p id="price">₹100/month</p>
+
+<h2>4. Profile Preview</h2>
+<input id="name" placeholder="Enter name">
+<div class="profile" id="preview">Name: </div>
+
+<h2>5. Theme Switcher</h2>
+<button onclick="toggleTheme()">Switch Theme</button>
+
+<h2>6. Product Gallery</h2>
+<div id="products"></div>
+
+<h2>7. Navbar</h2>
+<div class="nav">Menu
+  <div class="dropdown">Dropdown Item</div>
+</div>
+
+<h2>8. Photo Gallery</h2>
+<div class="gallery">
+<img src="https://via.placeholder.com/100">
+<img src="https://via.placeholder.com/100">
+<img src="https://via.placeholder.com/100">
+<img src="https://via.placeholder.com/100">
+<img src="https://via.placeholder.com/100">
+<img src="https://via.placeholder.com/100">
+</div>
+
+<h2>9. Drag & Drop</h2>
+<ul id="list">
+<li draggable="true">Item 1</li>
+<li draggable="true">Item 2</li>
+<li draggable="true">Item 3</li>
+</ul>
+
+<h2>10. FAQ Accordion</h2>
+<div onclick="this.nextElementSibling.style.display='block'">Q1?</div>
+<div style="display:none">Answer 1</div>
+
+<script>
+// Search filter
+document.getElementById("search").onkeyup = function() {
+  let val = this.value.toLowerCase();
+  document.querySelectorAll("table tr").forEach((row,i)=>{
+    if(i==0) return;
+    row.style.display = row.innerText.toLowerCase().includes(val) ? "" : "none";
+  });
+};
+
+// Pricing toggle
+let yearly=false;
+function togglePrice(){
+  yearly=!yearly;
+  document.getElementById("price").innerText =
+    yearly ? "₹1000/year" : "₹100/month";
+}
+
+// Profile preview
+document.getElementById("name").oninput = function(){
+  document.getElementById("preview").innerText = "Name: " + this.value;
+};
+
+// Theme switch
+function toggleTheme(){
+  document.body.classList.toggle("dark");
+  localStorage.setItem("theme", document.body.classList.contains("dark"));
+}
+
+// Load theme
+if(localStorage.getItem("theme")=="true"){
+  document.body.classList.add("dark");
+}
+
+// Products JSON
+let data = [{name:"Phone"},{name:"Laptop"}];
+let pDiv = document.getElementById("products");
+data.forEach(p=>{
+  let d=document.createElement("div");
+  d.className="product";
+  d.innerHTML = p.name + " <button>Buy</button>";
+  pDiv.appendChild(d);
+});
+
+// Drag & drop
+let drag;
+document.querySelectorAll("#list li").forEach(item=>{
+  item.ondragstart=()=>drag=item;
+  item.ondragover=e=>e.preventDefault();
+  item.ondrop=function(){ this.parentNode.insertBefore(drag,this); }
+});
+</script>
+
+</body>
+</html>

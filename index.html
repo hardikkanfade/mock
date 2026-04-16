@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Student Form</h2>
+<input id="sname" placeholder="Name">
+<input id="roll" placeholder="Roll">
+<input id="branch" placeholder="Branch">
+<button onclick="addStudent()">Add</button>
+
+<h2>Event Registration</h2>
+<input id="ename" placeholder="Name">
+<input id="email" placeholder="Email">
+<input id="event" placeholder="Event">
+<button onclick="register()">Register</button>
+
+<script>
+// Add Student
+function addStudent(){
+  fetch("http://localhost:3000/addStudent", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({
+      name:sname.value,
+      roll:roll.value,
+      branch:branch.value
+    })
+  }).then(res=>res.text()).then(alert);
+}
+
+// Register Event
+function register(){
+  fetch("http://localhost:3000/register", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({
+      name:ename.value,
+      email:email.value,
+      event:event.value
+    })
+  }).then(res=>res.text()).then(alert);
+}
+</script>
+
+</body>
+</html>
